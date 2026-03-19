@@ -1,0 +1,70 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Thu Mar 19 12:15:05 2026
+# Process ID         : 181250
+# Current directory  : /home/fid/verilog_prj
+# Command line       : vivado -mode batch -source ./scripts/simulate.tcl -tclargs xc7z020clg400-1
+# Log file           : /home/fid/verilog_prj/vivado.log
+# Journal file       : /home/fid/verilog_prj/vivado.jou
+# Running On         : fid2312
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.4 LTS
+# Processor Detail   : Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz
+# CPU Frequency      : 2208.007 MHz
+# CPU Physical cores : 6
+# CPU Logical cores  : 12
+# Host memory        : 8188 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 10335 MB
+# Available Virtual  : 9769 MB
+#-----------------------------------------------------------
+source ./scripts/simulate.tcl
+# source scripts/source.tcl
+## source scripts/vars.tcl
+### set bd_name block_design
+### set bd_dir ./bd
+### set src_dir ./src
+### set ip_dir ./ip
+### set out_dir ./out
+## set part [lindex $argv 0]
+## create_project -in_memory -part $part
+## set_property TARGET_LANGUAGE Verilog [current_project]
+## set_property source_mgmt_mode All [current_project]
+## set_property ip_repo_paths $ip_dir [current_fileset]
+## update_ip_catalog
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/fid/verilog_prj/ip'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/fid/Xilinx/2025.2/data/ip'.
+## read_verilog -quiet [lsearch -all -inline -not [glob -nocomplain $src_dir/*.v] */f_*]
+## read_xdc -quiet [glob -nocomplain $src_dir/*.xdc]
+## if {![file exists $bd_dir/$bd_name/$bd_name.bd]} {
+## 	# generate a default empty block design if no block design exists
+## 	puts "Creating Block design"
+## 	create_bd_design -dir $bd_dir $bd_name
+## }
+## read_bd ./bd/block_design/block_design.bd
+INFO: [BD 5-945] read_bd has been aliased to the add_files Tcl command to ensure all associated files with the BD are included with the design.  All messages will reference the add_files Tcl command
+Creating block design wrapper
+INFO: [BD 41-1662] The design 'block_design.bd' is already validated. Therefore parameter propagation will not be re-run.
+Verilog Output written to : /home/fid/verilog_prj/bd/block_design/synth/block_design.v
+Verilog Output written to : /home/fid/verilog_prj/bd/block_design/sim/block_design.v
+Verilog Output written to : /home/fid/verilog_prj/bd/block_design/hdl/block_design_wrapper.v
+## set errorcode [catch {
+## 	puts "Creating block design wrapper"
+## 	make_wrapper -files [get_files $bd_dir/$bd_name/${bd_name}.bd] -top
+## } result]
+## if {$errorcode == 0} {
+## 	read_verilog -quiet $bd_dir/$bd_name/hdl/${bd_name}_wrapper.v
+## } else {
+## 	puts "Failed to make block diagram wrapper, Error: $errorcode Msg: $result"
+## }
+## set_property top ${bd_name}_wrapper [current_fileset]
+## update_compile_order -fileset [current_fileset]
+# set_property SIMULATOR_LANGUAGE Verilog [current_project]
+# launch_simulation
+ERROR: [Common 17-53] User Exception: The current project is in-memory. Please use Save Project As to save your work and re-do this operation.
+
+INFO: [Common 17-206] Exiting Vivado at Thu Mar 19 12:15:20 2026...
