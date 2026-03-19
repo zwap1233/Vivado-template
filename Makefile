@@ -52,6 +52,7 @@ clean:
 	rm -f ./bd/block_design/hdl/block_design_wrapper.v
 	rm -rf ./out/*
 	rm -f clockInfo.txt
+	rm -rf .Xil
 
 clean_bd: clean
 	rm -rf ./bd/block_design
