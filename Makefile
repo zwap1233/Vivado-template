@@ -27,6 +27,10 @@ route $(OUT_DIR)/route.dcp: $(OUT_DIR)/place.dcp
 	source ~/Xilinx/2025.2/Vivado/settings64.sh; \
 	vivado -mode batch -source $(SCRIPTS_DIR)/route.tcl -tclargs $(PART)
 
+hw_platform $(OUT_DIR)/hw_platform.xsa: $(OUT_DIR)/route.dcp
+	source ~/Xilinx/2025.2/Vivado/settings64.sh; \
+	vivado -mode batch -source $(SCRIPTS_DIR)/write_hw_platform.tcl -tclargs $(PART)
+
 open_synth: FORCE
 	source ~/Xilinx/2025.2/Vivado/settings64.sh; \
 	vivado -mode batch -source $(SCRIPTS_DIR)/open_checkpoint.tcl -tclargs synth
